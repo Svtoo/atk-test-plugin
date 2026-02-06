@@ -1,0 +1,34 @@
+schema_version: "2026-01-23"
+name: Echo Tool
+description: A lightweight test plugin that echoes messages. No real resources consumed.
+
+vendor:
+  name: ATK Test
+  url: https://github.com/Svtoo/atk-test-plugin
+
+service:
+  type: script
+
+env_vars:
+  - name: ECHO_TOOL_PREFIX
+    required: false
+    default: "[echo-tool]"
+    description: Prefix for echoed messages
+  - name: ECHO_TOOL_TOKEN
+    required: true
+    secret: true
+    description: Auth token (for testing env var prompting)
+
+lifecycle:
+  install: ./install.sh
+  uninstall: echo "Uninstalling echo-tool"
+  start: ./start.sh
+  stop: ./stop.sh
+  status: ./status.sh
+  logs: echo "No logs available (script-based service)"
+
+mcp:
+  transport: stdio
+  command: echo
+  args: ["mcp-server-placeholder"]
+
